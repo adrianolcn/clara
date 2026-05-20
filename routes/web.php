@@ -1,14 +1,17 @@
 <?php
 
+use App\Http\Controllers\Public\AlertController;
+use App\Http\Controllers\Public\DashboardController;
+use App\Http\Controllers\Public\LandingPageController;
+use App\Http\Controllers\Public\MunicipalityController;
+use App\Http\Controllers\Public\SupplierController;
 use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Features;
 
-Route::inertia('/', 'welcome', [
-    'canRegister' => Features::enabled(Features::registration()),
-])->name('home');
-
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
-});
+Route::get('/', LandingPageController::class)->name('home');
+Route::get('/dashboard', DashboardController::class)->name('dashboard');
+Route::get('/municipios', [MunicipalityController::class, 'index'])->name('municipalities.index');
+Route::get('/municipios/{municipality}', [MunicipalityController::class, 'show'])->name('municipalities.show');
+Route::get('/fornecedores', [SupplierController::class, 'index'])->name('suppliers.index');
+Route::get('/alertas', [AlertController::class, 'index'])->name('alerts.index');
 
 require __DIR__.'/settings.php';

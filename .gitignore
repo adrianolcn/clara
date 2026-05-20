@@ -26,3 +26,13 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/.composer-cache
+/.npm-cache
+/.php-cli
+/.tools
+/coverage
+/dist
+/database/*.sqlite
+/storage/framework/cache/data
+/storage/framework/testing
+/storage/logs/*.log

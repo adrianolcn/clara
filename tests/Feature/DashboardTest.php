@@ -2,26 +2,25 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
+use App\Domain\Municipality\Models\Municipality;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guests_are_redirected_to_the_login_page()
+    public function test_dashboard_loads_for_public_access(): void
     {
-        $response = $this->get(route('dashboard'));
-        $response->assertRedirect(route('login'));
-    }
+        Municipality::factory()->create();
 
-    public function test_authenticated_users_can_visit_the_dashboard()
-    {
-        $user = User::factory()->create();
-        $this->actingAs($user);
-
-        $response = $this->get(route('dashboard'));
-        $response->assertOk();
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('dashboard')
+                ->has('municipalities')
+                ->has('dashboard.summary')
+                ->has('dashboard.expenses_by_category'));
     }
 }
