@@ -7,14 +7,16 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
+import { useI18n } from '@/i18n';
 import type { NavItem } from '@/types';
 
 export function NavMain({ items = [] }: { items: NavItem[] }) {
     const { isCurrentUrl } = useCurrentUrl();
+    const { t } = useI18n();
 
     return (
         <SidebarGroup className="px-2 py-0">
-            <SidebarGroupLabel>Leitura publica</SidebarGroupLabel>
+            <SidebarGroupLabel>{t('navigation.publicReading')}</SidebarGroupLabel>
             <SidebarMenu>
                 {items.map((item) => (
                     <SidebarMenuItem key={item.title}>

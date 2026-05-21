@@ -1,10 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight, LogIn } from 'lucide-react';
 import { BrandMark } from '@/components/clara/brand-mark';
+import { LocaleSwitcher } from '@/components/clara/locale-switcher';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 
 export function PublicHeader() {
     const { auth } = usePage().props as { auth: { user?: { name: string } | null } };
+    const { t } = useI18n();
 
     return (
         <header className="sticky top-0 z-30 border-b border-white/60 bg-white/70 backdrop-blur-xl">
@@ -15,41 +18,42 @@ export function PublicHeader() {
                     </div>
                     <div className="flex flex-col">
                         <span className="text-xs font-semibold tracking-[0.32em] text-teal-700 uppercase">
-                            Clara
+                            {t('common.appName')}
                         </span>
                         <span className="text-sm text-slate-600">
-                            Inteligencia publica e transparencia cidada
+                            {t('common.appTagline')}
                         </span>
                     </div>
                 </Link>
 
                 <nav className="hidden items-center gap-3 md:flex">
                     <Link href="/dashboard" className="text-sm font-medium text-slate-600 transition hover:text-slate-900">
-                        Dashboard
+                        {t('navigation.dashboard')}
                     </Link>
                     <Link href="/municipios" className="text-sm font-medium text-slate-600 transition hover:text-slate-900">
-                        Municipios
+                        {t('navigation.municipalities')}
                     </Link>
                     <Link href="/fornecedores" className="text-sm font-medium text-slate-600 transition hover:text-slate-900">
-                        Fornecedores
+                        {t('navigation.suppliers')}
                     </Link>
                     <Link href="/alertas" className="text-sm font-medium text-slate-600 transition hover:text-slate-900">
-                        Alertas
+                        {t('navigation.alerts')}
                     </Link>
                 </nav>
 
                 <div className="flex items-center gap-2">
+                    <LocaleSwitcher />
                     {auth?.user ? (
                         <Button asChild className="rounded-full bg-slate-900 px-5 text-white hover:bg-slate-800">
                             <Link href="/dashboard">
-                                Acessar painel
+                                {t('common.actions.accessPanel')}
                                 <ArrowRight className="size-4" />
                             </Link>
                         </Button>
                     ) : (
                         <Button asChild variant="outline" className="rounded-full border-slate-200 bg-white px-5 text-slate-700">
                             <Link href="/login">
-                                Entrar
+                                {t('common.actions.signIn')}
                                 <LogIn className="size-4" />
                             </Link>
                         </Button>

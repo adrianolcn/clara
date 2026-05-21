@@ -27,6 +27,7 @@ class SupplierController extends Controller
                 'name' => $supplier->name,
                 'document' => $supplier->document,
                 'document_type' => $supplier->document_type->label(),
+                'document_type_value' => $supplier->document_type->value,
                 'expense_total' => (float) ($supplier->expenses_sum_amount ?? 0),
                 'contract_total' => (float) ($supplier->contracts_sum_amount ?? 0),
                 'combined_total' => (float) ($supplier->expenses_sum_amount ?? 0) + (float) ($supplier->contracts_sum_amount ?? 0),

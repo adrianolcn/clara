@@ -8,6 +8,8 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import type { TranslationKey } from '@/i18n';
+import { useI18n } from '@/i18n';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
 
 export function Breadcrumbs({
@@ -15,6 +17,12 @@ export function Breadcrumbs({
 }: {
     breadcrumbs: BreadcrumbItemType[];
 }) {
+    const { t } = useI18n();
+
+    const renderTitle = (title: string) => {
+        return title.includes('.') ? t(title as TranslationKey) : title;
+    };
+
     return (
         <>
             {breadcrumbs.length > 0 && (
@@ -28,12 +36,12 @@ export function Breadcrumbs({
                                     <BreadcrumbItem>
                                         {isLast ? (
                                             <BreadcrumbPage>
-                                                {item.title}
+                                                {renderTitle(item.title)}
                                             </BreadcrumbPage>
                                         ) : (
                                             <BreadcrumbLink asChild>
                                                 <Link href={item.href}>
-                                                    {item.title}
+                                                    {renderTitle(item.title)}
                                                 </Link>
                                             </BreadcrumbLink>
                                         )}

@@ -1,28 +1,3 @@
-export const numberFormatter = new Intl.NumberFormat('pt-BR');
-
-const currencyFormatter = new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    maximumFractionDigits: 0,
-});
-
-const compactCurrencyFormatter = new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    notation: 'compact',
-    maximumFractionDigits: 1,
-});
-
-export function formatCurrency(value: number, compact = false): string {
-    return compact
-        ? compactCurrencyFormatter.format(value)
-        : currencyFormatter.format(value);
-}
-
-export function formatPercentage(value: number): string {
-    return `${value.toFixed(1).replace('.', ',')}%`;
-}
-
 export function severityClasses(value: string): string {
     switch (value) {
         case 'critical':

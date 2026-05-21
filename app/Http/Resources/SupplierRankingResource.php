@@ -15,6 +15,7 @@ class SupplierRankingResource extends JsonResource
             'name' => $this['name'],
             'document' => $this['document'],
             'document_type' => $this['document_type'],
+            'document_type_value' => $this['document_type_value'],
             'expense_total' => $this['expense_total'],
             'contract_total' => $this['contract_total'],
             'combined_total' => $this['combined_total'],

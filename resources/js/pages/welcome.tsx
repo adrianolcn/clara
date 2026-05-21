@@ -3,7 +3,7 @@ import { ArrowRight, BarChart3, BellRing, Landmark, Radar, ShieldCheck, Sparkles
 import { PublicHeader } from '@/components/clara/public-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { formatCurrency, numberFormatter } from '@/lib/clara';
+import { useI18n } from '@/i18n';
 import type { DashboardSummary } from '@/types/clara';
 
 type WelcomeProps = {
@@ -16,33 +16,35 @@ type WelcomeProps = {
     }>;
 };
 
-const pillars = [
-    {
-        title: 'Clareza nos dados publicos',
-        description: 'Traduzimos despesas, contratos e indicadores tecnicos em paineis compreensiveis.',
-        icon: BarChart3,
-    },
-    {
-        title: 'Controle social acessivel',
-        description: 'A experiencia foi pensada para estudantes, conselhos, jornalistas, ONGs e liderancas locais.',
-        icon: ShieldCheck,
-    },
-    {
-        title: 'Indicadores inteligentes',
-        description: 'O sistema destaca concentracao, variacoes atipicas e leituras iniciais de contexto.',
-        icon: Radar,
-    },
-    {
-        title: 'Alertas de transparencia',
-        description: 'Sinais de atencao ganham linguagem cidada para orientar acompanhamento publico.',
-        icon: BellRing,
-    },
-];
-
 export default function Welcome({ summary, featuredMunicipalities }: WelcomeProps) {
+    const { formatCurrency, formatNumber, t } = useI18n();
+
+    const pillars = [
+        {
+            title: t('landing.pillars.clarityTitle'),
+            description: t('landing.pillars.clarityDescription'),
+            icon: BarChart3,
+        },
+        {
+            title: t('landing.pillars.oversightTitle'),
+            description: t('landing.pillars.oversightDescription'),
+            icon: ShieldCheck,
+        },
+        {
+            title: t('landing.pillars.indicatorsTitle'),
+            description: t('landing.pillars.indicatorsDescription'),
+            icon: Radar,
+        },
+        {
+            title: t('landing.pillars.alertsTitle'),
+            description: t('landing.pillars.alertsDescription'),
+            icon: BellRing,
+        },
+    ];
+
     return (
         <>
-            <Head title="Dados publicos em linguagem clara" />
+            <Head title={t('landing.title')} />
 
             <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(20,184,166,0.18),_transparent_35%),radial-gradient(circle_at_85%_20%,_rgba(245,158,11,0.18),_transparent_30%),linear-gradient(180deg,#f7fbfb_0%,#f4f8fb_55%,#ffffff_100%)] text-slate-900">
                 <PublicHeader />
@@ -52,47 +54,47 @@ export default function Welcome({ summary, featuredMunicipalities }: WelcomeProp
                         <div className="space-y-8">
                             <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-4 py-2 text-sm font-medium text-teal-700 shadow-sm">
                                 <Sparkles className="size-4" />
-                                Transparencia publica com leitura cidada
+                                {t('landing.heroBadge')}
                             </div>
 
                             <div className="space-y-5">
                                 <h1 className="max-w-3xl text-5xl leading-[1.02] font-semibold tracking-tight text-slate-950 md:text-6xl">
-                                    Dados publicos em linguagem clara.
+                                    {t('landing.title')}
                                 </h1>
                                 <p className="max-w-2xl text-lg leading-8 text-slate-600">
-                                    O Clara transforma informacoes publicas complexas em paineis simples, acessiveis e uteis para o controle social.
+                                    {t('landing.subtitle')}
                                 </p>
                             </div>
 
                             <div className="flex flex-wrap items-center gap-3">
                                 <Button asChild size="lg" className="rounded-full bg-slate-950 px-6 text-white hover:bg-slate-800">
                                     <Link href="/dashboard">
-                                        Acessar dashboard
+                                        {t('common.actions.accessDashboard')}
                                         <ArrowRight className="size-4" />
                                     </Link>
                                 </Button>
                                 <Button asChild size="lg" variant="outline" className="rounded-full border-slate-200 bg-white/80 px-6">
-                                    <Link href="/municipios">Explorar municipios</Link>
+                                    <Link href="/municipios">{t('common.actions.exploreMunicipalities')}</Link>
                                 </Button>
                             </div>
 
                             <div className="grid gap-4 sm:grid-cols-3">
                                 <div className="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.35)]">
-                                    <p className="text-sm text-slate-500">Despesas analisadas</p>
+                                    <p className="text-sm text-slate-500">{t('landing.summary.expenses')}</p>
                                     <p className="mt-2 text-2xl font-semibold text-slate-950">
                                         {formatCurrency(summary.total_expenses, true)}
                                     </p>
                                 </div>
                                 <div className="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.35)]">
-                                    <p className="text-sm text-slate-500">Contratos mapeados</p>
+                                    <p className="text-sm text-slate-500">{t('landing.summary.contracts')}</p>
                                     <p className="mt-2 text-2xl font-semibold text-slate-950">
                                         {formatCurrency(summary.total_contracts, true)}
                                     </p>
                                 </div>
                                 <div className="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.35)]">
-                                    <p className="text-sm text-slate-500">Alertas ativos</p>
+                                    <p className="text-sm text-slate-500">{t('landing.summary.alerts')}</p>
                                     <p className="mt-2 text-2xl font-semibold text-slate-950">
-                                        {numberFormatter.format(summary.active_alerts)}
+                                        {formatNumber(summary.active_alerts)}
                                     </p>
                                 </div>
                             </div>
@@ -103,8 +105,8 @@ export default function Welcome({ summary, featuredMunicipalities }: WelcomeProp
                             <div className="relative space-y-8">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <p className="text-xs tracking-[0.34em] text-teal-200 uppercase">Clara</p>
-                                        <h2 className="mt-2 text-2xl font-semibold">Leitura publica inicial</h2>
+                                        <p className="text-xs tracking-[0.34em] text-teal-200 uppercase">{t('landing.featuredPanel.eyebrow')}</p>
+                                        <h2 className="mt-2 text-2xl font-semibold">{t('landing.featuredPanel.title')}</h2>
                                     </div>
                                     <div className="rounded-2xl bg-white/10 p-3">
                                         <Landmark className="size-6 text-amber-300" />
@@ -113,13 +115,13 @@ export default function Welcome({ summary, featuredMunicipalities }: WelcomeProp
 
                                 <div className="space-y-4 rounded-[1.6rem] border border-white/10 bg-white/6 p-6 backdrop-blur">
                                     <p className="text-sm leading-7 text-slate-200">
-                                        O Clara ajuda a responder perguntas como:
+                                        {t('landing.featuredPanel.intro')}
                                     </p>
                                     <ul className="space-y-3 text-sm leading-7 text-slate-100">
-                                        <li>Para onde foi a maior parte dos gastos?</li>
-                                        <li>Quais fornecedores concentram mais recursos?</li>
-                                        <li>Ha contratos perto do vencimento?</li>
-                                        <li>Que alertas merecem observacao cidada?</li>
+                                        <li>{t('landing.featuredPanel.questionOne')}</li>
+                                        <li>{t('landing.featuredPanel.questionTwo')}</li>
+                                        <li>{t('landing.featuredPanel.questionThree')}</li>
+                                        <li>{t('landing.featuredPanel.questionFour')}</li>
                                     </ul>
                                 </div>
 
@@ -128,9 +130,9 @@ export default function Welcome({ summary, featuredMunicipalities }: WelcomeProp
                                         <div key={municipality.id} className="rounded-3xl border border-white/10 bg-white/8 p-4">
                                             <p className="text-sm font-semibold">{municipality.name}</p>
                                             <p className="mt-1 text-sm text-slate-300">{municipality.state}</p>
-                                            <p className="mt-4 text-xs tracking-[0.24em] text-slate-400 uppercase">Populacao</p>
+                                            <p className="mt-4 text-xs tracking-[0.24em] text-slate-400 uppercase">{t('landing.featuredMunicipalityPopulation')}</p>
                                             <p className="mt-1 text-lg font-semibold text-white">
-                                                {numberFormatter.format(municipality.population)}
+                                                {formatNumber(municipality.population)}
                                             </p>
                                         </div>
                                     ))}
@@ -158,43 +160,43 @@ export default function Welcome({ summary, featuredMunicipalities }: WelcomeProp
                     <section className="grid gap-6 rounded-[2rem] border border-slate-200 bg-white/90 p-8 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.35)] lg:grid-cols-[0.9fr_1.1fr]">
                         <div className="space-y-4">
                             <p className="text-sm font-semibold tracking-[0.28em] text-teal-700 uppercase">
-                                Impacto social
+                                {t('landing.impact.eyebrow')}
                             </p>
                             <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-                                Transparencia que convida a participar.
+                                {t('landing.impact.title')}
                             </h2>
                             <p className="text-base leading-8 text-slate-600">
-                                O Clara nasce para aproximar dados publicos de quem precisa interpreta-los no cotidiano: estudantes, jornalistas, conselhos comunitarios, pesquisadores, coletivos e cidadaos interessados em acompanhar melhor a gestao local.
+                                {t('landing.impact.description')}
                             </p>
                         </div>
 
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="rounded-3xl bg-slate-50 p-5">
                                 <Users2 className="size-5 text-teal-700" />
-                                <h3 className="mt-4 font-semibold text-slate-900">Leitura compartilhavel</h3>
+                                <h3 className="mt-4 font-semibold text-slate-900">{t('landing.impact.sharedReadingTitle')}</h3>
                                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                                    Indicadores claros facilitam reunioes, reportagens, pesquisas e cobrancas publicas mais bem informadas.
+                                    {t('landing.impact.sharedReadingDescription')}
                                 </p>
                             </div>
                             <div className="rounded-3xl bg-slate-50 p-5">
                                 <BellRing className="size-5 text-amber-600" />
-                                <h3 className="mt-4 font-semibold text-slate-900">Alertas com contexto</h3>
+                                <h3 className="mt-4 font-semibold text-slate-900">{t('landing.impact.contextualAlertsTitle')}</h3>
                                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                                    Sinais de concentracao e variacao nao viram acusacao automatica: viram convite ao acompanhamento.
+                                    {t('landing.impact.contextualAlertsDescription')}
                                 </p>
                             </div>
                             <div className="rounded-3xl bg-slate-50 p-5">
                                 <Landmark className="size-5 text-sky-700" />
-                                <h3 className="mt-4 font-semibold text-slate-900">Foco municipal</h3>
+                                <h3 className="mt-4 font-semibold text-slate-900">{t('landing.impact.municipalFocusTitle')}</h3>
                                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                                    A primeira fase ja chega preparada para crescer por municipio, fornecedor, contrato e categoria.
+                                    {t('landing.impact.municipalFocusDescription')}
                                 </p>
                             </div>
                             <div className="rounded-3xl bg-slate-50 p-5">
                                 <ArrowRight className="size-5 text-slate-700" />
-                                <h3 className="mt-4 font-semibold text-slate-900">Base para evolucao</h3>
+                                <h3 className="mt-4 font-semibold text-slate-900">{t('landing.impact.evolutionBaseTitle')}</h3>
                                 <p className="mt-2 text-sm leading-7 text-slate-600">
-                                    A arquitetura foi organizada para futuras importacoes via portal da transparencia, CSVs e bases abertas.
+                                    {t('landing.impact.evolutionBaseDescription')}
                                 </p>
                             </div>
                         </div>

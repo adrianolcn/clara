@@ -35,6 +35,7 @@ class DashboardService
             'supplier_ranking' => $supplierRanking->values()->all(),
             'recent_alerts' => $this->recentAlerts($municipality)->all(),
             'citizen_reading' => $this->citizenReading($municipality, $topThreeShare, $supplierRanking),
+            'citizen_reading_meta' => $this->citizenReadingMeta($municipality, $topThreeShare, $supplierRanking),
             'concentration' => [
                 'top_three_share' => $topThreeShare,
                 'top_suppliers' => $supplierRanking->take(3)->values()->all(),
@@ -106,6 +107,7 @@ class DashboardService
                     'name' => $supplier->name,
                     'document' => $supplier->document,
                     'document_type' => $supplier->document_type->label(),
+                    'document_type_value' => $supplier->document_type->value,
                     'expense_total' => $expenseTotal,
                     'contract_total' => $contractTotal,
                     'combined_total' => $expenseTotal + $contractTotal,
@@ -169,19 +171,32 @@ class DashboardService
 
     private function citizenReading(?Municipality $municipality, float $topThreeShare, Collection $supplierRanking): string
     {
-        $municipalityText = $municipality?->name ? "Em {$municipality->name}," : 'Neste recorte,';
-        $leadSupplier = $supplierRanking->first();
-        $leadSupplierName = $leadSupplier['name'] ?? 'os principais fornecedores';
+        $meta = $this->citizenReadingMeta($municipality, $topThreeShare, $supplierRanking);
+        $municipalityText = $meta['municipality_name'] ? "Em {$meta['municipality_name']}," : 'Neste recorte,';
+        $leadSupplierName = $meta['lead_supplier_name'] ?? 'os principais fornecedores';
 
-        if ($topThreeShare <= 0) {
+        if (! $meta['has_sufficient_data']) {
             return "{$municipalityText} ainda nao ha despesas suficientes para gerar uma leitura cidada confiavel.";
         }
 
-        $contextSuffix = $leadSupplier && $leadSupplier['share'] >= 18
+        $contextSuffix = $meta['lead_supplier_name'] && $meta['lead_supplier_share'] >= 18
             ? " O fornecedor com maior peso hoje e {$leadSupplierName}, liderando a participacao observada."
             : '';
 
         return "{$municipalityText} os 3 maiores fornecedores concentram {$topThreeShare}% das despesas analisadas. Isso nao prova irregularidade por si so, mas indica um ponto importante para acompanhamento social.{$contextSuffix}";
+    }
+
+    private function citizenReadingMeta(?Municipality $municipality, float $topThreeShare, Collection $supplierRanking): array
+    {
+        $leadSupplier = $supplierRanking->first();
+
+        return [
+            'municipality_name' => $municipality?->name,
+            'top_three_share' => $topThreeShare,
+            'lead_supplier_name' => $leadSupplier['name'] ?? null,
+            'lead_supplier_share' => (float) ($leadSupplier['share'] ?? 0),
+            'has_sufficient_data' => $topThreeShare > 0,
+        ];
     }
 
     private function expenseQuery(?Municipality $municipality = null): Builder

@@ -114,6 +114,38 @@ app/
 - Controllers foram mantidos leves, com lógica concentrada em serviços
 - A camada visual foi construída com foco em legibilidade, hierarquia e experiência cidadã
 
+## Internacionalização
+
+O frontend do Clara já está preparado para dois idiomas:
+
+- `pt-BR`
+- `en-US`
+
+### Comportamento atual
+
+- O idioma padrão é `pt-BR`
+- A escolha do usuário é persistida em `localStorage`
+- A chave utilizada é `clara_locale`
+- A troca de idioma acontece no frontend, sem recarregamento completo da aplicação
+
+### Onde ficam os dicionários
+
+```text
+resources/js/i18n/
+├── index.ts
+├── provider.tsx
+└── locales/
+    ├── pt-BR.ts
+    └── en-US.ts
+```
+
+### Como adicionar um novo idioma
+
+1. Crie um novo arquivo em `resources/js/i18n/locales`
+2. Siga a mesma estrutura de chaves já usada em `pt-BR` e `en-US`
+3. Registre o novo locale no provider em `resources/js/i18n/provider.tsx`
+4. Adicione a opção ao seletor de idioma reutilizando a mesma infraestrutura
+
 ## Como rodar localmente
 
 ### Requisitos

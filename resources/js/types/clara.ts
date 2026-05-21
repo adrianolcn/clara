@@ -18,6 +18,7 @@ export type SupplierRankingItem = {
     name: string;
     document: string;
     document_type: string;
+    document_type_value: string;
     expense_total: number;
     contract_total: number;
     combined_total: number;
@@ -44,6 +45,13 @@ export type DashboardPayload = {
     supplier_ranking: SupplierRankingItem[];
     recent_alerts: TransparencyAlertItem[];
     citizen_reading: string;
+    citizen_reading_meta: {
+        municipality_name: string | null;
+        top_three_share: number;
+        lead_supplier_name: string | null;
+        lead_supplier_share: number;
+        has_sufficient_data: boolean;
+    };
     concentration: {
         top_three_share: number;
         top_suppliers: SupplierRankingItem[];
@@ -71,6 +79,7 @@ export type SupplierItem = {
     name: string;
     document: string;
     document_type: string;
+    document_type_value: string;
     expense_total: number;
     contract_total: number;
     combined_total: number;

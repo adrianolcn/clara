@@ -13,45 +13,48 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { useI18n } from '@/i18n';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutGrid,
-    },
-    {
-        title: 'Municipios',
-        href: '/municipios',
-        icon: Landmark,
-    },
-    {
-        title: 'Fornecedores',
-        href: '/fornecedores',
-        icon: Users2,
-    },
-    {
-        title: 'Alertas',
-        href: '/alertas',
-        icon: AlertTriangle,
-    },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Pagina inicial',
-        href: '/',
-        icon: Compass,
-    },
-    {
-        title: 'Visao cidada',
-        href: '/dashboard',
-        icon: Building2,
-    },
-];
-
 export function AppSidebar() {
+    const { t } = useI18n();
+
+    const mainNavItems: NavItem[] = [
+        {
+            title: t('navigation.dashboard'),
+            href: '/dashboard',
+            icon: LayoutGrid,
+        },
+        {
+            title: t('navigation.municipalities'),
+            href: '/municipios',
+            icon: Landmark,
+        },
+        {
+            title: t('navigation.suppliers'),
+            href: '/fornecedores',
+            icon: Users2,
+        },
+        {
+            title: t('navigation.alerts'),
+            href: '/alertas',
+            icon: AlertTriangle,
+        },
+    ];
+
+    const footerNavItems: NavItem[] = [
+        {
+            title: t('navigation.home'),
+            href: '/',
+            icon: Compass,
+        },
+        {
+            title: t('navigation.civicOverview'),
+            href: '/dashboard',
+            icon: Building2,
+        },
+    ];
+
     return (
         <Sidebar collapsible="icon" variant="floating" className="border-none">
             <SidebarHeader>
