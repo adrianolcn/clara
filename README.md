@@ -1,5 +1,6 @@
 # CLARA — Inteligência Pública e Transparência Cidadã
 
+[![CI](https://github.com/adrianolcn/clara/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianolcn/clara/actions/workflows/ci.yml)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111827)](https://react.dev/)
@@ -17,6 +18,7 @@ Nesta primeira fase, o projeto entrega uma fundação sólida em Laravel 13 com 
 - PostgreSQL validado como banco principal
 - Testes automatizados passando
 - Build do frontend funcionando
+- GitHub Actions preparado para validar testes PHP e build frontend
 - Docker Compose disponível para ambiente local com PostgreSQL e Redis
 - SQLite mantido apenas para testes e desenvolvimento rápido
 
@@ -281,6 +283,26 @@ docker compose down
 - A suíte de testes usa SQLite em memória por padrão para manter velocidade e isolamento
 - A aplicação de runtime foi validada com PostgreSQL real
 - O frontend gera build de produção normalmente
+
+## Validação automática
+
+O Clara possui validação automática no GitHub Actions para `push` na branch `main` e para `pull_request` com destino a `main`.
+
+### O que o CI executa
+
+- job PHP/Laravel com PHP 8.3
+- `composer install`
+- geração de `APP_KEY`
+- `php artisan test`
+- job frontend com Node.js 22
+- `npm ci`
+- `npm run build`
+
+### Observações do pipeline
+
+- Os testes automatizados usam SQLite em memória no CI
+- O runtime principal continua validado localmente com PostgreSQL via Docker Compose
+- O workflow inclui cache para Composer e npm para reduzir tempo de execução
 
 ## Testes
 
