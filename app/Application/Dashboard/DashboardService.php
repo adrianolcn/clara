@@ -2,8 +2,8 @@
 
 namespace App\Application\Dashboard;
 
+use App\Application\Transparency\TransparencyInsightService;
 use App\Domain\Alert\Enums\AlertStatus;
-use App\Domain\Alert\Enums\AlertType;
 use App\Domain\Alert\Models\TransparencyAlert;
 use App\Domain\Contract\Models\Contract;
 use App\Domain\Expense\Enums\ExpenseCategory;
@@ -15,12 +15,18 @@ use Illuminate\Support\Collection;
 
 class DashboardService
 {
+    public function __construct(
+        private readonly TransparencyInsightService $transparencyInsightService,
+    ) {
+    }
+
     public function build(?Municipality $municipality = null): array
     {
         $totalExpenses = (float) $this->expenseQuery($municipality)->sum('amount');
         $totalContracts = (float) $this->contractQuery($municipality)->sum('amount');
         $supplierRanking = $this->supplierRanking($municipality);
         $topThreeShare = round($supplierRanking->take(3)->sum('share'), 1);
+        $detail = $municipality ? $this->transparencyInsightService->municipalityDetail($municipality) : null;
 
         return [
             'summary' => [
@@ -40,6 +46,7 @@ class DashboardService
                 'top_three_share' => $topThreeShare,
                 'top_suppliers' => $supplierRanking->take(3)->values()->all(),
             ],
+            'detail' => $detail,
         ];
     }
 
@@ -122,26 +129,14 @@ class DashboardService
 
     public function recentAlerts(?Municipality $municipality = null, int $limit = 6): Collection
     {
-        return TransparencyAlert::query()
+        $alerts = TransparencyAlert::query()
             ->with('municipality:id,name,state')
             ->when($municipality, fn (Builder $builder) => $builder->whereBelongsTo($municipality))
             ->latest('detected_at')
             ->limit($limit)
-            ->get()
-            ->map(fn (TransparencyAlert $alert) => [
-                'id' => $alert->id,
-                'title' => $alert->title,
-                'description' => $alert->description,
-                'severity' => $alert->severity->value,
-                'severity_label' => $alert->severity->label(),
-                'type' => $alert->type->value,
-                'type_label' => $alert->type->label(),
-                'status' => $alert->status->value,
-                'status_label' => $alert->status->label(),
-                'detected_at' => optional($alert->detected_at)->toDateString(),
-                'municipality' => $alert->municipality?->name,
-            ])
-            ->values();
+            ->get();
+
+        return $this->transparencyInsightService->presentAlerts($alerts);
     }
 
     public function activeAlertsCount(?Municipality $municipality = null): int

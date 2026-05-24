@@ -1,10 +1,11 @@
 import { FormEvent, useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import { AlertTriangle, Search } from 'lucide-react';
+import { AlertNarrative } from '@/components/clara/alert-narrative';
 import { AlertPill } from '@/components/clara/alert-pill';
 import { PaginationLinks } from '@/components/clara/pagination-links';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { alertSeverityTranslationKey, alertStatusTranslationKey, alertTypeTranslationKey, useI18n } from '@/i18n';
@@ -124,7 +125,6 @@ export default function AlertsIndex({ filters, options, alerts }: AlertsPageProp
                                             <AlertPill type="severity" value={alert.severity} label={t(alertSeverityTranslationKey(alert.severity))} />
                                             <AlertPill type="status" value={alert.status} label={t(alertStatusTranslationKey(alert.status))} />
                                         </div>
-                                        <CardTitle className="text-xl text-slate-950">{alert.title}</CardTitle>
                                     </div>
                                     <div className="flex size-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
                                         <AlertTriangle className="size-5" />
@@ -132,7 +132,7 @@ export default function AlertsIndex({ filters, options, alerts }: AlertsPageProp
                                 </div>
                             </CardHeader>
                             <CardContent className="space-y-4 pt-0">
-                                <p className="text-sm leading-7 text-slate-600">{alert.description}</p>
+                                <AlertNarrative alert={alert} />
                                 <div className="flex flex-wrap gap-4 text-sm text-slate-500">
                                     <span>{t(alertTypeTranslationKey(alert.type))}</span>
                                     <span>{alert.municipality ?? t('common.labels.municipalityNotInformed')}</span>

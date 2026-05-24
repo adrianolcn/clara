@@ -1,5 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { AlertTriangle, ArrowRight, Building2, FileBarChart2, Landmark, Scale, Wallet } from 'lucide-react';
+import { AlertNarrative } from '@/components/clara/alert-narrative';
 import { AlertPill } from '@/components/clara/alert-pill';
 import { CategoryBarList } from '@/components/clara/category-bar-list';
 import { StatCard } from '@/components/clara/stat-card';
@@ -242,8 +243,9 @@ export default function Dashboard({ dashboard, filters, municipalities, selected
                                             label={t(alertStatusTranslationKey(alert.status))}
                                         />
                                     </div>
-                                    <h3 className="mt-3 text-base font-semibold text-slate-900">{alert.title}</h3>
-                                    <p className="mt-2 text-sm leading-7 text-slate-600">{alert.description}</p>
+                                    <div className="mt-3">
+                                        <AlertNarrative alert={alert} />
+                                    </div>
                                     <div className="mt-3 flex flex-wrap gap-4 text-sm text-slate-500">
                                         <span className="inline-flex items-center gap-2">
                                             <Scale className="size-4" />

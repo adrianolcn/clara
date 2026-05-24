@@ -12,6 +12,7 @@ Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/municipios', [MunicipalityController::class, 'index'])->name('municipalities.index');
 Route::get('/municipios/{municipality}', [MunicipalityController::class, 'show'])->name('municipalities.show');
 Route::get('/fornecedores', [SupplierController::class, 'index'])->name('suppliers.index');
+Route::get('/fornecedores/{supplier}', [SupplierController::class, 'show'])->name('suppliers.show');
 Route::get('/alertas', [AlertController::class, 'index'])->name('alerts.index');
 
 require __DIR__.'/settings.php';

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Application\Transparency\TransparencyInsightService;
 use App\Domain\Supplier\Models\Supplier;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Filters\SupplierIndexRequest;
@@ -36,6 +37,20 @@ class SupplierController extends Controller
         return Inertia::render('suppliers/index', [
             'filters' => ['search' => $search],
             'suppliers' => $suppliers,
+        ]);
+    }
+
+    public function show(Supplier $supplier, TransparencyInsightService $transparencyInsightService): Response
+    {
+        return Inertia::render('suppliers/show', [
+            'supplier' => [
+                'id' => $supplier->id,
+                'name' => $supplier->name,
+                'document' => $supplier->document,
+                'document_type' => $supplier->document_type->label(),
+                'document_type_value' => $supplier->document_type->value,
+            ],
+            'insights' => $transparencyInsightService->supplierDetail($supplier),
         ]);
     }
 }

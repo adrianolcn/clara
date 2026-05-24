@@ -21,3 +21,14 @@ export function statusClasses(value: string): string {
             return 'border-amber-200 bg-amber-50 text-amber-800';
     }
 }
+
+export function contractStatusClasses(value: string): string {
+    switch (value) {
+        case 'closed':
+            return 'border-slate-200 bg-slate-100 text-slate-700';
+        case 'expiring':
+            return 'border-amber-200 bg-amber-50 text-amber-800';
+        default:
+            return 'border-teal-200 bg-teal-50 text-teal-700';
+    }
+}

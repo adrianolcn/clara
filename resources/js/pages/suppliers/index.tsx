@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { Building2, FileBarChart2, Wallet } from 'lucide-react';
 import { PaginationLinks } from '@/components/clara/pagination-links';
 import { Button } from '@/components/ui/button';
@@ -97,6 +97,11 @@ export default function SuppliersIndex({ filters, suppliers }: SuppliersPageProp
                                     <p className="text-sm text-slate-300">{t('common.labels.associatedTotal')}</p>
                                     <p className="mt-2 font-semibold">{formatCurrency(supplier.combined_total)}</p>
                                 </div>
+                            </CardContent>
+                            <CardContent className="pt-0">
+                                <Button asChild variant="outline" className="rounded-full">
+                                    <Link href={`/fornecedores/${supplier.id}`}>{t('common.actions.viewDetails')}</Link>
+                                </Button>
                             </CardContent>
                         </Card>
                     ))}

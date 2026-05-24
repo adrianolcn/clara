@@ -20,3 +20,7 @@ export function alertStatusTranslationKey(value: string): TranslationKey {
 export function alertTypeTranslationKey(value: string): TranslationKey {
     return `common.enums.alertTypes.${value}` as TranslationKey;
 }
+
+export function contractStatusTranslationKey(value: string): TranslationKey {
+    return `common.enums.contractStatus.${value}` as TranslationKey;
+}

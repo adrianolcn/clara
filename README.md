@@ -43,7 +43,7 @@ O Clara nasce para reduzir essa barreira. Em vez de expor apenas tabelas, arquiv
 
 Transparência sem compreensão gera pouco impacto. O Clara propõe uma camada de leitura cidadã para contextualizar concentração de gastos, participação de fornecedores, variações por categoria e sinais de atenção, sem transformar indicadores em acusações automáticas.
 
-## Funcionalidades da Fase 1
+## Funcionalidades já disponíveis
 
 - Landing page institucional com proposta de valor clara
 - Dashboard inicial com visão geral dos dados simulados
@@ -55,6 +55,8 @@ Transparência sem compreensão gera pouco impacto. O Clara propõe uma camada d
 - Leitura cidadã com tradução de indicadores técnicos
 - Páginas de municípios, fornecedores e alertas
 - Página de detalhe de município
+- Página de detalhe de fornecedor
+- Camada de análise com concentração, categoria dominante, contratos próximos do vencimento e alertas por severidade
 - Endpoints internos para dados do dashboard
 - Seeders com dados fictícios de municípios da Bahia, fornecedores, despesas, contratos e alertas
 
@@ -245,6 +247,7 @@ Redis já está previsto para:
 - `/municipios`
 - `/municipios/{id}`
 - `/fornecedores`
+- `/fornecedores/{id}`
 - `/alertas`
 
 ### Endpoints internos
@@ -270,7 +273,7 @@ npm run build
 docker compose down
 ```
 
-### Resultado da validação
+### Resultado da validação da base
 
 - `composer install`: ok
 - `npm install`: ok
@@ -312,13 +315,16 @@ Para executar a suíte localmente:
 php artisan test
 ```
 
-No estado atual da Fase 1, os testes existentes cobrem:
+No estado atual do projeto, os testes existentes cobrem:
 
 - carregamento da landing page
 - carregamento do dashboard
 - coerência dos totais do `DashboardService`
+- coerência dos cálculos da `TransparencyInsightService`
 - relacionamentos válidos de despesas
 - listagem de alertas
+- detalhe de município
+- detalhe de fornecedor
 
 ## Usuário local de desenvolvimento
 
@@ -340,7 +346,6 @@ Nesta etapa, o Clara funciona integralmente com dados simulados.
 - Importação de dados por CSV
 - Conectores para bases públicas e dados abertos
 - Filtros por período e séries históricas
-- Visões detalhadas por fornecedor e contrato
 - Indicadores comparativos entre municípios
 - Evolução de autorização e perfis administrativos
 - Processos assíncronos mais avançados com filas e scheduler

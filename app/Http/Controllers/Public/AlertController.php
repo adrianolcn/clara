@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Application\Transparency\TransparencyInsightService;
 use App\Domain\Alert\Enums\AlertSeverity;
 use App\Domain\Alert\Enums\AlertStatus;
 use App\Domain\Alert\Models\TransparencyAlert;
@@ -12,7 +13,7 @@ use Inertia\Response;
 
 class AlertController extends Controller
 {
-    public function index(AlertIndexRequest $request): Response
+    public function index(AlertIndexRequest $request, TransparencyInsightService $transparencyInsightService): Response
     {
         $filters = $request->validated();
         $searchTerm = isset($filters['search']) && $filters['search'] !== null
@@ -33,19 +34,7 @@ class AlertController extends Controller
             ->latest('detected_at')
             ->paginate(10)
             ->withQueryString()
-            ->through(fn (TransparencyAlert $alert) => [
-                'id' => $alert->id,
-                'title' => $alert->title,
-                'description' => $alert->description,
-                'severity' => $alert->severity->value,
-                'severity_label' => $alert->severity->label(),
-                'status' => $alert->status->value,
-                'status_label' => $alert->status->label(),
-                'type' => $alert->type->value,
-                'type_label' => $alert->type->label(),
-                'detected_at' => optional($alert->detected_at)->toDateString(),
-                'municipality' => $alert->municipality?->name,
-            ]);
+            ->through(fn (TransparencyAlert $alert) => $transparencyInsightService->alertPayload($alert));
 
         return Inertia::render('alerts/index', [
             'filters' => [
