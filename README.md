@@ -1,7 +1,7 @@
 # CLARA — Inteligência Pública e Transparência Cidadã
 
 [![CI](https://github.com/adrianolcn/clara/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianolcn/clara/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111827)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -62,7 +62,7 @@ Transparência sem compreensão gera pouco impacto. O Clara propõe uma camada d
 
 ## Stack
 
-- PHP 8.3+
+- PHP 8.4+
 - Laravel 13
 - PostgreSQL como banco principal
 - Redis preparado para cache, filas e jobs
@@ -154,7 +154,7 @@ resources/js/i18n/
 
 ### Requisitos
 
-- PHP 8.3 ou superior
+- PHP 8.4 ou superior
 - Composer 2.x
 - Node.js 22+ e npm
 - Extensões PHP para CLI: `fileinfo`, `pdo_pgsql`, `pgsql`, `pdo_sqlite`, `sqlite3`, `intl` e `zip`
@@ -293,11 +293,11 @@ O Clara possui validação automática no GitHub Actions para `push` na branch `
 
 ### O que o CI executa
 
-- job PHP/Laravel com PHP 8.3
+- job PHP/Laravel com PHP 8.4
 - `composer install`
 - geração de `APP_KEY`
 - `php artisan test`
-- job frontend com Node.js 22
+- job frontend com Node.js 22.12+
 - `npm ci`
 - `npm run build`
 
