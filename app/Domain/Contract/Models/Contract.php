@@ -7,6 +7,7 @@ use App\Domain\Municipality\Models\Municipality;
 use App\Domain\Supplier\Models\Supplier;
 use Database\Factories\ContractFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +32,26 @@ class Contract extends Model
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class);
+    }
+
+    /**
+     * Contratos ainda vigentes que vencem em ate 90 dias ou ja foram marcados como proximos ao vencimento.
+     * Contratos encerrados ou com vigencia expirada ficam de fora.
+     */
+    public function scopeNearingExpiration(Builder $query): void
+    {
+        $query
+            ->where('status', '!=', ContractStatus::Closed->value)
+            ->where(function (Builder $builder): void {
+                $builder
+                    ->whereNull('ended_at')
+                    ->orWhereDate('ended_at', '>=', now()->toDateString());
+            })
+            ->where(function (Builder $builder): void {
+                $builder
+                    ->where('status', ContractStatus::Expiring->value)
+                    ->orWhereDate('ended_at', '<=', now()->addDays(90)->toDateString());
+            });
     }
 
     protected function casts(): array

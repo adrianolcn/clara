@@ -87,15 +87,7 @@ class TransparencyInsightService
             ->with(['supplier:id,name', 'municipality:id,name,state'])
             ->when($municipality, fn (Builder $builder) => $builder->whereBelongsTo($municipality))
             ->when($supplier, fn (Builder $builder) => $builder->whereBelongsTo($supplier))
-            ->where(function (Builder $builder): void {
-                $builder
-                    ->where('status', ContractStatus::Expiring->value)
-                    ->orWhere(function (Builder $nestedBuilder): void {
-                        $nestedBuilder
-                            ->whereDate('ended_at', '>=', now()->toDateString())
-                            ->whereDate('ended_at', '<=', now()->addDays(90)->toDateString());
-                    });
-            })
+            ->nearingExpiration()
             ->orderBy('ended_at')
             ->limit($limit);
 
@@ -182,8 +174,9 @@ class TransparencyInsightService
         $topCategories = $this->supplierTopCategories($supplier);
         $topCategory = $topCategories->first();
         $contracts = $this->supplierContracts($supplier);
-        $expiringContractsCount = $contracts
-            ->filter(fn (array $contract): bool => $contract['days_to_expire'] !== null && $contract['days_to_expire'] <= 90)
+        $expiringContractsCount = Contract::query()
+            ->whereBelongsTo($supplier)
+            ->nearingExpiration()
             ->count();
         $alerts = $this->associatedAlertsForSupplier($supplier);
 
@@ -427,15 +420,7 @@ class TransparencyInsightService
                     AlertType::ContractExpiring => Contract::query()
                         ->whereBelongsTo($supplier)
                         ->whereBelongsTo($municipality)
-                        ->where(function (Builder $builder): void {
-                            $builder
-                                ->where('status', ContractStatus::Expiring->value)
-                                ->orWhere(function (Builder $nestedBuilder): void {
-                                    $nestedBuilder
-                                        ->whereDate('ended_at', '>=', now()->toDateString())
-                                        ->whereDate('ended_at', '<=', now()->addDays(90)->toDateString());
-                                });
-                        })
+                        ->nearingExpiration()
                         ->exists(),
                     AlertType::SupplierConcentration, AlertType::SupplierDominance => collect($this->leadSupplierForMunicipality($municipality))
                         ->get('id') === $supplier->id
