@@ -66,6 +66,36 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      # O plugin do Wayfinder executa `php artisan wayfinder:generate` durante o build
+      # para gerar resources/js/{actions,routes,wayfinder}, que nao sao versionados.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+          extensions: fileinfo, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, intl, zip
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
       - name: Install frontend dependencies
         run: npm ci
 
