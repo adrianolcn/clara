@@ -213,7 +213,7 @@ const enUS = {
         heroEyebrow: 'Supplier network',
         title: 'Suppliers and total values',
         subtitle: 'Compare who appears in spending and contracts to identify concentration and relevant participation.',
-        searchPlaceholder: 'Search supplier',
+        searchPlaceholder: 'Search by name or CNPJ',
         detail: {
             pageEyebrow: 'Supplier insight',
             totalExpensesReceived: 'Total received in spending',
