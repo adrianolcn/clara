@@ -21,7 +21,7 @@ class MunicipalityController extends Controller
             ->withSum('expenses', 'amount')
             ->withSum('contracts', 'amount')
             ->withCount([
-                'transparencyAlerts as active_alerts_count' => fn ($builder) => $builder->where('status', AlertStatus::Open->value),
+                'transparencyAlerts as active_alerts_count' => fn ($builder) => $builder->whereIn('status', AlertStatus::active()),
             ])
             ->when($searchTerm, fn ($builder, $searchTerm) => $builder->whereRaw('LOWER(name) LIKE ?', [$searchTerm]))
             ->orderBy('name')
