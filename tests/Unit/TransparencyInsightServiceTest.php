@@ -49,6 +49,36 @@ class TransparencyInsightServiceTest extends TestCase
         $this->assertSame('infrastructure', $service->leadingCategoryForMunicipality($municipality)['key']);
     }
 
+    public function test_expiring_contracts_ignore_closed_and_already_ended_contracts(): void
+    {
+        $municipality = Municipality::factory()->create();
+        $supplier = Supplier::factory()->create();
+
+        $contracts = [
+            'CTR-ATIVO-PROXIMO' => [ContractStatus::Active, now()->addDays(30)],
+            'CTR-MARCADO' => [ContractStatus::Expiring, now()->addDays(120)],
+            'CTR-ATIVO-DISTANTE' => [ContractStatus::Active, now()->addDays(120)],
+            'CTR-ENCERRADO' => [ContractStatus::Closed, now()->addDays(30)],
+            'CTR-VENCIDO' => [ContractStatus::Expiring, now()->subDays(10)],
+        ];
+
+        foreach ($contracts as $number => [$status, $endedAt]) {
+            Contract::factory()->for($municipality, 'municipality')->for($supplier, 'supplier')->create([
+                'contract_number' => $number,
+                'status' => $status,
+                'ended_at' => $endedAt,
+            ]);
+        }
+
+        $service = app(TransparencyInsightService::class);
+
+        $this->assertSame(
+            ['CTR-ATIVO-PROXIMO', 'CTR-MARCADO'],
+            $service->contractsNearingExpiration($municipality)->pluck('contract_number')->all(),
+        );
+        $this->assertSame(2, $service->supplierDetail($supplier)['citizen_reading_meta']['expiring_contracts_count']);
+    }
+
     public function test_it_returns_associated_alerts_for_supplier_detail(): void
     {
         $municipality = Municipality::factory()->create(['name' => 'Nova Esperanca do Claro']);
