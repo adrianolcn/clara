@@ -143,7 +143,7 @@ class DashboardService
     {
         return TransparencyAlert::query()
             ->when($municipality, fn (Builder $builder) => $builder->whereBelongsTo($municipality))
-            ->whereIn('status', [AlertStatus::Open->value, AlertStatus::Monitoring->value])
+            ->whereIn('status', AlertStatus::active())
             ->count();
     }
 
