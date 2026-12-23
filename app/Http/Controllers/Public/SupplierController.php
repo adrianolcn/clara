@@ -15,11 +15,21 @@ class SupplierController extends Controller
     {
         $search = $request->validated('search');
         $searchTerm = $search ? '%'.mb_strtolower($search).'%' : null;
+        // Aceita o documento com ou sem pontuacao; letras sao mantidas por causa do CNPJ alfanumerico.
+        $normalizedDocument = preg_replace('/[^a-z0-9]/', '', mb_strtolower((string) $search));
+        $documentTerm = strlen($normalizedDocument) >= 3 ? '%'.$normalizedDocument.'%' : null;
 
         $suppliers = Supplier::query()
             ->withSum('expenses', 'amount')
             ->withSum('contracts', 'amount')
-            ->when($searchTerm, fn ($builder, $searchTerm) => $builder->whereRaw('LOWER(name) LIKE ?', [$searchTerm]))
+            ->when($searchTerm, fn ($builder, $searchTerm) => $builder->where(
+                fn ($nestedBuilder) => $nestedBuilder
+                    ->whereRaw('LOWER(name) LIKE ?', [$searchTerm])
+                    ->when($documentTerm, fn ($documentBuilder, $documentTerm) => $documentBuilder->orWhereRaw(
+                        "LOWER(REPLACE(REPLACE(REPLACE(document, '.', ''), '/', ''), '-', '')) LIKE ?",
+                        [$documentTerm],
+                    )),
+            ))
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString()

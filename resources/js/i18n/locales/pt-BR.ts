@@ -213,7 +213,7 @@ const ptBR = {
         heroEyebrow: 'Cadeia de fornecedores',
         title: 'Fornecedores e valores totais',
         subtitle: 'Compare quem aparece nas despesas e nos contratos para identificar concentrações e participações relevantes.',
-        searchPlaceholder: 'Buscar fornecedor',
+        searchPlaceholder: 'Buscar por nome ou CNPJ',
         detail: {
             pageEyebrow: 'Leitura do fornecedor',
             totalExpensesReceived: 'Total recebido em despesas',

@@ -51,6 +51,7 @@ Transparência sem compreensão gera pouco impacto. O Clara propõe uma camada d
 - Totais de despesas, contratos, fornecedores e alertas ativos
 - Visualização de despesas por categoria
 - Ranking de fornecedores
+- Busca de fornecedores por nome ou CNPJ, com ou sem pontuação
 - Lista de alertas recentes
 - Leitura cidadã com tradução de indicadores técnicos
 - Páginas de municípios, fornecedores e alertas
