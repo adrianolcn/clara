@@ -298,6 +298,7 @@ O Clara possui validação automática no GitHub Actions para `push` na branch `
 - geração de `APP_KEY`
 - `php artisan test`
 - job frontend com Node.js 22.12+
+- PHP 8.4 e `composer install` também no job frontend, porque o build gera rotas tipadas com o Wayfinder
 - `npm ci`
 - `npm run build`
 
